@@ -1,0 +1,24 @@
+#!/bin/sh
+
+set -ue
+
+progname=${0##*/}
+link="$HOME/.gale/wallpaper"
+
+if [ $# -ge 1 ]; then
+  filename=$1
+  if [ ! -f "$filename" ]; then
+    echo >&2 "$progname: no such file: $filename"
+    echo >&2 "usage: $progname [file]"
+    exit 1
+  fi
+
+  filename=$(realpath -- "$filename")
+  rm -f "$link"
+  ln -sT -- "$filename" "$link"
+fi
+
+if [ -n "${WAYLAND_DISPLAY-}" ]; then
+  pkill -x --env "WAYLAND_DISPLAY=$WAYLAND_DISPLAY" swaybg || :
+  setsid -f swaybg -i "$link" </dev/null >/dev/null 2>&1
+fi
