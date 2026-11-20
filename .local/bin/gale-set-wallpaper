@@ -20,5 +20,7 @@ fi
 
 if [ -n "${WAYLAND_DISPLAY-}" ]; then
   pkill -x --env "WAYLAND_DISPLAY=$WAYLAND_DISPLAY" swaybg || :
-  setsid -f swaybg -i "$link" </dev/null >/dev/null 2>&1
+  if [ -f "$link" ]; then
+    setsid -f swaybg -i "$link" </dev/null >/dev/null 2>&1
+  fi
 fi
