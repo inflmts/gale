@@ -36,6 +36,8 @@ command! PlugSetup call s:install_vim_plug()
 set et sw=2 sts=2 sta ai si
 " automatically re-read a file if it's changed externally
 set autoread
+" don't indent braces after case label
+set cinoptions=l1
 " insert mode completion
 set completeopt=menu,preview,longest
 " always use unix line endings
@@ -172,7 +174,7 @@ nnoremap ! :tab terminal<Space>
 augroup init
   " clear previously defined autocommands
   au!
-  au BufEnter,TermOpen * call s:highlight_whitespace()
+  au BufWinEnter,TermOpen,WinNew * call s:highlight_whitespace()
   au FileType asciidoc setlocal nosi comments=fb:-,fb:*,fb://
   au FileType cs,groovy,java,kotlin setlocal et sw=4 sts=4
   au FileType html setlocal indentexpr=
@@ -199,7 +201,7 @@ let g:java_ignore_javadoc = 1
 " Highlight trailing whitespace. I really hate trailing whitespace.
 " Although we have to be careful not to mess up terminal buffers.
 " This function must also be called on TermOpen because for some reason
-" during BufEnter the buftype is not set correctly.
+" during BufEnter/BufWinEnter the buftype is not set correctly.
 
 function s:highlight_whitespace()
   if &buftype !=# 'terminal'

@@ -1,17 +1,20 @@
 <openbox_menu>
 
 <menu id="app-menu" label="Applications">
-  <item label="Terminal">
-    <action name="Execute" command="foot" />
-  </item>
   <item label="Chromium">
     <action name="Execute" command="chromium" />
+  </item>
+  <item label="Firefox">
+    <action name="Execute" command="firefox" />
   </item>
   <item label="Gimp">
     <action name="Execute" command="gimp" />
   </item>
   <item label="Inkscape">
     <action name="Execute" command="inkscape" />
+  </item>
+  <item label="LibreOffice _Writer">
+    <action name="Execute" command="libreoffice --writer" />
   </item>
   <item label="LMMS">
     <action name="Execute" command="lmms" />
@@ -60,7 +63,10 @@
     <action name="Execute" command="open https://discord.com/channels/@me" />
   </item>
   <item label="Gmail">
-    <action name="Execute" command="open https://gmail.com" />
+    <action name="Execute" command="open https://mail.google.com" />
+  </item>
+  <item label="Google Dri_ve">
+    <action name="Execute" command="open https://drive.google.com" />
   </item>
   <item label="Google _Keep">
     <action name="Execute" command="open https://keep.google.com" />
