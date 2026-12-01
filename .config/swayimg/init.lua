@@ -24,13 +24,13 @@ end
 
 function zoom(factor)
   local scale = swayimg.viewer.scale
-  swayimg.viewer.set_abs_scale(scale * factor);
+  swayimg.viewer.set_abs_scale(scale * factor)
 end
 
 function zoom_cursor(factor)
   local pos = swayimg.get_mouse_pos()
   local scale = swayimg.viewer.scale
-  swayimg.viewer.set_abs_scale(scale * factor, pos.x, pos.y);
+  swayimg.viewer.set_abs_scale(scale * factor, pos.x, pos.y)
 end
 
 swayimg.viewer.on_key("q", swayimg.exit)
@@ -45,9 +45,11 @@ swayimg.viewer.on_key("v", function () swayimg.viewer.flip_vertical() end)
 swayimg.viewer.on_key("Shift-v", function () swayimg.viewer.flip_horizontal() end)
 swayimg.viewer.on_key("equal", function () zoom(11/10) end)
 swayimg.viewer.on_key("minus", function () zoom(10/11) end)
-swayimg.viewer.on_key("comma", function () swayimg.viewer.switch_image("prev") end)
-swayimg.viewer.on_key("period", function () swayimg.viewer.switch_image("next") end)
-swayimg.viewer.on_mouse("ScrollUp", function () zoom_cursor(11/10) end)
-swayimg.viewer.on_mouse("ScrollDown", function () zoom_cursor(10/11) end)
+swayimg.viewer.on_key({ "left", "up" }, function () swayimg.viewer.open("prev") end)
+swayimg.viewer.on_key({ "right", "down" }, function () swayimg.viewer.open("next") end)
+
+swayimg.viewer.on_scroll(function (keymod, horizontal, vertical)
+  zoom_cursor((10/11) ^ vertical)
+end)
 
 swayimg.gallery.on_key("q", swayimg.exit)

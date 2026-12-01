@@ -21,38 +21,40 @@
   "margin-bottom": -25,
   "exclusive": false,
 
-  // I really don't want to put the taskbar in the middle because I have a
-  // personal vendetta against Windows 11, but with the current layout
-  // it seems like the only way to keep both sides balanced.
+  // I liked the style of Windows 10. Everything was sharp; now everyone wants
+  // rounded corners. I liked the taskbar on the left, it meant the start menu
+  // button didn't move whenever applications opened or closed. Windows 11 in
+  // my opinion is too colorful; color should call attention to things that
+  // actually require attention, like warnings.
 
   "modules-left": [
-    "battery",
-    "backlight",
     "network",
     "bluetooth",
-    "mpd"
-  ],
-  "modules-center": [
+    "mpd",
     "wlr/taskbar"
   ],
   "modules-right": [
     "cpu",
     "memory",
     "pulseaudio",
-    "custom/separator",
+    "backlight",
+    "battery",
     "clock"
   ],
 
   "wlr/taskbar": {
     "on-click": "minimize-raise",
-    "tooltip-format": "{title}"
+    "tooltip-format": "{title}",
+    "bar-css-states": true,
+    "truncate": true,
+    "ignore-list": [
+      "gale-overlay"
+    ]
   },
   "mpd": {
     "format": "<span size='smaller' alpha='55%'>MPD</span> {artist} \u2013 {title}",
-    "format-stopped": ""
-  },
-  "custom/separator": {
-    "format": "//"
+    "format-stopped": "<span size='smaller' alpha='55%'>MPD</span> off",
+    "format-disconnected": ""
   },
   "network": {
     "format": "<span size='smaller' alpha='55%'>NET</span> {ifname}",
@@ -76,7 +78,7 @@
   },
   "memory": {
     "interval": 5,
-    "format": "<span size='smaller' alpha='55%'>MEM</span> {used}G"
+    "format": "<span size='smaller' alpha='55%'>MEM</span> {used:.1f}G"
   },
   "pulseaudio": {
     "format": "<span size='smaller' alpha='55%'>VOL</span> {volume}%",
@@ -90,7 +92,7 @@
     "format": "<span size='smaller' alpha='55%'>CH</span> {capacity}%"
   },
   "clock": {
-    "format": "{:%a %m/%d/%Y %I:%M %p}",
+    "format": "<span size='smaller' alpha='55%'>{:%Z</span> %a %m/%d/%Y %I:%M %p}",
     "tooltip-format": "Zero to infinity"
   }
 }

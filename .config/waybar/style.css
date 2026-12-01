@@ -17,8 +17,12 @@
 }
 
 #waybar {
-  background-color: #000000;
+  background-color: transparent;
   color: #ffffff;
+}
+
+#waybar.toplevel-active {
+  background-color: #000000;
   border-top: 1px solid #303036;
 }
 
@@ -51,22 +55,17 @@ button {
 }
 
 #taskbar button {
-  border-top: 1px solid #303036;
-  padding: 0 8px;
+  border-bottom: 1px solid transparent;
+  padding: 0 4px;
 }
 
 #taskbar button:hover {
-  background-color: #202024;
+  background-color: #c000ff40;
+  border-color: #c000ff;
 }
 
 #taskbar button.active {
-  border-top: 1px solid #ffffff;
-  background-color: #303036;
-}
-
-#custom-separator {
-  opacity: 0.25;
-  margin: 0 2px;
+  border-color: #ffffff;
 }
 
 #network {
